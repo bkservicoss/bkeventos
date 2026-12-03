@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BK Eventos — gestão de feiras e eventos | Em breve</title>
+  <meta name="description" content="Plataforma da BK Serviços & Sistemas para feiras e eventos: inscrições, programação, check-in por QR Code, expositores e certificados. Em breve.">
+  <meta name="theme-color" content="#f57c00">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Prévia do link (WhatsApp e redes sociais) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BK Eventos">
+  <meta property="og:title" content="BK Eventos — gestão de feiras e eventos">
+  <meta property="og:description" content="Inscrições, programação, check-in por QR Code, expositores e certificados, com a marca do seu evento. Em breve.">
+  <meta property="og:url" content="https://bkservicoss.github.io/bkeventos/">
+  <meta property="og:image" content="https://bkservicoss.github.io/bkeventos/assets/og-bk-eventos.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800;900&display=swap">
+  <style>
+    :root { --laranja: #f57c00; --laranja-claro: #ffa040; --verde: #16822f; --verde-claro: #2fae45; --texto: #1e293b; --suave: #5b6b5f; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Montserrat, system-ui, sans-serif; color: var(--texto); background: #f6f8f5; line-height: 1.6; }
+    a { color: inherit; }
+    .conteiner { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Barra superior com o link da BK Serviços */
+    .barra { background: #0f3d1c; color: #fff; font-size: 13px; }
+    .barra .conteiner { display: flex; justify-content: space-between; align-items: center; height: 38px; gap: 12px; }
+    .barra a { text-decoration: none; font-weight: 600; opacity: .9; }
+    .barra a:hover { opacity: 1; text-decoration: underline; }
+
+    header { background: #fff; box-shadow: 0 1px 0 #e2e8f0; }
+    header .conteiner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    header img { height: 64px; }
+    .selo { background: #fff3e6; color: var(--laranja); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; }
+
+    .heroi { background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 55%, var(--verde) 100%); color: #fff; overflow: hidden; }
+    .heroi .conteiner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 72px 20px; }
+    .heroi h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.12; font-weight: 900; }
+    .heroi h1 span { color: var(--laranja-claro); }
+    .heroi p { margin-top: 18px; font-size: 18px; opacity: .92; max-width: 560px; }
+    .etiqueta { display: inline-block; background: rgba(255,255,255,.16); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; margin-bottom: 18px; }
+    .botoes { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .botao { display: inline-block; text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 14px; transition: transform .15s, filter .15s; }
+    .botao:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .botao.laranja { background: var(--laranja); color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .botao.claro { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.45); }
+    .heroi .icone { width: min(340px, 80%); justify-self: center; filter: drop-shadow(0 24px 40px rgba(0,0,0,.3)); animation: flutuar 5s ease-in-out infinite; }
+    @keyframes flutuar { 50% { transform: translateY(-12px); } }
+
+    section.recursos { padding: 70px 0; }
+    h2 { font-size: 28px; font-weight: 800; }
+    .sub { color: var(--suave); margin-top: 6px; }
+    .grade { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .cartao { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05); border: 1px solid #e7ece6; }
+    .cartao .simbolo { width: 44px; height: 44px; border-radius: 12px; background: #fff3e6; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
+    .cartao h3 { font-size: 16px; font-weight: 700; }
+    .cartao p { font-size: 14px; color: var(--suave); margin-top: 4px; }
+
+    .chamada { background: #fff; border-top: 1px solid #e7ece6; padding: 60px 0; text-align: center; }
+    .chamada p { color: var(--suave); max-width: 620px; margin: 10px auto 0; }
+    .chamada .botao { margin-top: 26px; }
+
+    footer { background: #0f3d1c; color: rgba(255,255,255,.85); font-size: 14px; padding: 26px 0; text-align: center; }
+    footer a { color: #fff; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 800px) {
+      .heroi .conteiner { grid-template-columns: 1fr; padding: 48px 20px; text-align: center; }
+      .heroi p { margin-left: auto; margin-right: auto; }
+      .botoes { justify-content: center; }
+      .heroi .icone { width: 210px; order: -1; }
+      .barra .texto-barra { display: none; }
+      header img { height: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="barra">
+    <div class="conteiner">
+      <span class="texto-barra">Um produto da BK Serviços &amp; Sistemas</span>
+      <a href="https://bkservicoss.com.br">← Ir para a BK Serviços</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="conteiner">
+      <img src="assets/logo-bk-eventos.svg" alt="BK Eventos">
+      <span class="selo">Em breve</span>
+    </div>
+  </header>
+
+  <section class="heroi">
+    <div class="conteiner">
+      <div>
+        <span class="etiqueta">Feiras · Congressos · Eventos corporativos</span>
+        <h1>Seu evento com <span>a sua marca</span>, do ingresso ao certificado.</h1>
+        <p>Nossa equipe está preparando o BK Eventos: uma plataforma completa para organizar feiras e eventos, com página e app próprios para cada evento, direto no navegador do participante.</p>
+        <div class="botoes">
+          <a class="botao laranja" href="https://bkservicoss.com.br">Quero levar ao meu evento</a>
+          <a class="botao claro" href="#recursos">Conhecer os recursos</a>
+        </div>
+      </div>
+      <img class="icone" src="assets/icone.svg" alt="">
+    </div>
+  </section>
+
+  <section class="recursos" id="recursos">
+    <div class="conteiner">
+      <h2>O que vem por aí</h2>
+      <p class="sub">Tudo o que a organização, os participantes e os expositores precisam, em um só lugar.</p>
+      <div class="grade">
+        <div class="cartao"><div class="simbolo">🎟️</div><h3>Inscrições e ingressos</h3><p>Lotes com virada automática, cupons e pagamento por Pix, cartão ou boleto.</p></div>
+        <div class="cartao"><div class="simbolo">📅</div><h3>Programação e Minha agenda</h3><p>O participante vê as palestras por dia e trilha e monta a própria agenda.</p></div>
+        <div class="cartao"><div class="simbolo">📷</div><h3>Check-in por QR Code</h3><p>Credenciamento pela câmera do celular, mesmo se a internet cair, com crachá impresso na hora.</p></div>
+        <div class="cartao"><div class="simbolo">🤝</div><h3>Expositores e patrocinadores</h3><p>Espaço por categoria e captura de contatos pelo crachá do visitante.</p></div>
+        <div class="cartao"><div class="simbolo">🏅</div><h3>Certificados</h3><p>Liberados ao fim do evento, com validação por código.</p></div>
+        <div class="cartao"><div class="simbolo">🎨</div><h3>Com a marca do evento</h3><p>Logo e cores de cada organizador em todas as telas, sem precisar de loja de aplicativos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="conteiner">
+      <h2>Vai organizar uma feira ou evento?</h2>
+      <p>Fale com a equipe da BK Serviços &amp; Sistemas e seja um dos primeiros a usar o BK Eventos.</p>
+      <a class="botao laranja" href="https://bkservicoss.com.br">Falar com a BK</a>
+    </div>
+  </section>
+
+  <footer>
+    BK Eventos · um produto <a href="https://bkservicoss.com.br">BK Serviços &amp; Sistemas</a> — Serviços, Sistemas e Soluções Tecnológicas
+  </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fd36a"/>
+      <stop offset="0.55" stop-color="#2fae45"/>
+      <stop offset="1" stop-color="#16822f"/>
+    </linearGradient>
+    <linearGradient id="borda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fe89a"/>
+      <stop offset="1" stop-color="#0f6a25"/>
+    </linearGradient>
+    <linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="pino" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa040"/>
+      <stop offset="0.6" stop-color="#f57c00"/>
+      <stop offset="1" stop-color="#c25100"/>
+    </linearGradient>
+    <linearGradient id="lona" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a2e"/>
+      <stop offset="1" stop-color="#e06a00"/>
+    </linearGradient>
+    <clipPath id="recorte">
+      <rect x="72" y="72" width="880" height="880" rx="190"/>
+    </clipPath>
+    <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="sombraPino" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="#06401a" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Base do ícone -->
+  <rect x="56" y="56" width="912" height="912" rx="205" fill="url(#borda)" filter="url(#sombra)"/>
+  <rect x="72" y="72" width="880" height="880" rx="190" fill="url(#fundo)"/>
+
+  <!-- Mapa: ruas -->
+  <g clip-path="url(#recorte)" fill="none" stroke="#eef7df" stroke-linecap="round">
+    <path d="M40 690 L1000 300" stroke-width="58"/>
+    <path d="M330 1000 L560 40" stroke-width="46"/>
+    <path d="M40 330 L520 560 L1000 980" stroke-width="34"/>
+    <path d="M700 40 L860 1000" stroke-width="26"/>
+    <path d="M40 880 L380 760" stroke-width="22"/>
+  </g>
+
+  <!-- Barracas de feira no mapa (pequenas) -->
+  <g clip-path="url(#recorte)">
+    <g transform="translate(170 450)">
+      <rect x="6" y="46" width="78" height="44" fill="#fff6e0"/>
+      <path d="M-10 42 L45 0 L100 42 Z" fill="#ffb627"/>
+      <path d="M45 0 L30 42 L45 42 Z M45 0 L60 42 L75 42 Z M45 0 L0 42 L15 42 Z" fill="#fff"/>
+      <path d="M-10 42 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 Z" fill="#ffb627"/>
+    </g>
+    <g transform="translate(760 640)">
+      <rect x="6" y="46" width="78" height="44" fill="#fff6e0"/>
+      <path d="M-10 42 L45 0 L100 42 Z" fill="#2f80ed"/>
+      <path d="M45 0 L30 42 L45 42 Z M45 0 L60 42 L75 42 Z M45 0 L0 42 L15 42 Z" fill="#fff"/>
+      <path d="M-10 42 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 q9 12 18.3 0 Z" fill="#2f80ed"/>
+    </g>
+  </g>
+
+  <!-- Pino -->
+  <g filter="url(#sombraPino)">
+    <path d="M512 840 C470 720 330 590 330 420 A182 182 0 0 1 694 420 C694 590 554 720 512 840 Z" fill="url(#pino)"/>
+    <!-- círculo branco com barraca listrada -->
+    <circle cx="512" cy="420" r="118" fill="#fffdf6"/>
+    <g>
+      <!-- toldo listrado -->
+      <path d="M430 418 L512 352 L594 418 Z" fill="url(#lona)"/>
+      <path d="M512 352 L485 418 L512 418 Z M512 352 L539 418 L566 418 Z" fill="#ffffff"/>
+      <!-- franja do toldo -->
+      <path d="M430 418 q13.6 22 27.3 0 q13.6 22 27.3 0 q13.6 22 27.3 0 q13.6 22 27.3 0 q13.6 22 27.3 0 q13.6 22 27.3 0 Z" fill="#f57c00"/>
+      <!-- balcão -->
+      <rect x="446" y="440" width="132" height="52" rx="6" fill="#2f80ed"/>
+      <rect x="446" y="440" width="132" height="12" fill="#1f63c4"/>
+      <!-- mastro -->
+      <rect x="509" y="322" width="6" height="32" fill="#7a2a1a"/>
+      <path d="M515 322 L545 331 L515 340 Z" fill="#2f80ed"/>
+    </g>
+    <!-- reflexo no pino -->
+    <path d="M380 360 A150 150 0 0 1 470 262" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Brilho vítreo -->
+  <path d="M72 262 Q72 72 262 72 L762 72 Q952 72 952 262 L952 380 Q512 300 72 470 Z" fill="url(#brilho)"/>
+</svg>

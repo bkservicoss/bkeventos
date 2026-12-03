@@ -19,6 +19,7 @@ Projeto privado da BK Serviços & Sistemas.
 |---|---|
 | `index.html` | A página inteira (HTML + CSS no mesmo arquivo) |
 | `assets/` | Logo, ícone, favicon e imagem da prévia do link (`og-bk-eventos.png`, 1200×630) |
+| `assets/telas/` | Telas reais da plataforma (bkeventos-app, modo demonstração) usadas na vitrine |
 | `docs/` | Imagens usadas no README |
 | `.github/workflows/pages.yml` | Publica no GitHub Pages |
 
@@ -29,6 +30,9 @@ Projeto privado da BK Serviços & Sistemas.
 - Endereço atual: `https://bkservicoss.github.io/bkeventos/`. Com o domínio registrado, criar `CNAME` com `bkeventos.com.br` e trocar `og:url`/`og:image` no `index.html`.
 
 ## Regras
+
+- Layout segue o modelo **Ana Helena** (pseudônimo do modelo; estrutura de seções no estilo de site de gestão de eventos). Usar só a estrutura: nunca copiar textos, clientes, números ou preços do site de referência.
+- Planos sem preço até o lançamento ("Valores no lançamento"); não inventar números, clientes ou depoimentos.
 
 - Todo site da BK tem, na barra superior, o link para a BK Serviços (bkservicoss.com.br). Não remover.
 - Manter a prévia do link para WhatsApp (tags `og:` com título, texto e imagem). Se mudar o texto da página, revisar as tags.

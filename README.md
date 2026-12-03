@@ -30,6 +30,7 @@
 | Item | Descrição |
 |---|---|
 | O que é | Página única "Em breve" do BK Eventos |
+| Modelo de layout | **Ana Helena** — estrutura de seções no estilo de site de gestão de eventos (só o layout; textos e dados são do BK Eventos) |
 | Para quê | Reservar e ocupar o endereço do produto antes do lançamento |
 | Plataforma completa | Fica no repositório `bkservicoss/bkeventos-app` (Next.js + Supabase) |
 | Barra superior | Link de volta para a BK Serviços (bkservicoss.com.br) |
@@ -37,11 +38,13 @@
 
 <p align="center"><img src="docs/tela-rascunho.png" alt="Site provisório do BK Eventos" width="700"></p>
 
+**Seções do modelo Ana Helena:** barra BK → cabeçalho com menu (Soluções em painel suspenso, Segmentos, Planos, Sobre a BK) → hero com selo, título, botões e vitrine do painel + celular → grade de 8 recursos (arrastável no celular) → ecossistema → faixa de chamada → segmentos → perfis (organização, participante, expositor) → implantação com a equipe BK → planos (valores no lançamento) → chamada final → rodapé em colunas.
+
 ## 2. Estado do projeto
 
 | Parte | Situação |
 |---|---|
-| Página "Em breve" (computador e celular) | ✅ Pronta |
+| Página "Em breve" no modelo Ana Helena (computador e celular) | ✅ Pronta |
 | Prévia do link para WhatsApp e redes | ✅ Pronta |
 | Publicação automática no GitHub Pages | ✅ Workflow pronto (ativar o Pages uma vez) |
 | Domínio próprio | ⏳ Aguardando registro |
@@ -77,7 +80,8 @@ bkeventos/
 │   ├── logo-bk-eventos.svg         logo horizontal
 │   ├── icone.svg                   ícone do app
 │   ├── favicon.png / apple-touch-icon.png
-│   └── og-bk-eventos.png           imagem da prévia do link (1200×630)
+│   ├── og-bk-eventos.png           imagem da prévia do link (1200×630)
+│   └── telas/                      telas reais da plataforma usadas na vitrine
 ├── docs/tela-rascunho.png          imagem para este README
 └── .github/workflows/pages.yml     publica no GitHub Pages
 ```

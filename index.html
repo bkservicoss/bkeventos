@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- Modelo de layout: Ana Helena (estrutura de seções inspirada em site de gestão de eventos; textos e dados próprios do BK Eventos) -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BK Eventos — gestão de feiras e eventos | Em breve</title>
-  <meta name="description" content="Plataforma da BK Serviços & Sistemas para feiras e eventos: inscrições, programação, check-in por QR Code, expositores e certificados. Em breve.">
+  <title>BK Eventos — gestão inteligente de feiras e eventos | Em breve</title>
+  <meta name="description" content="Inscrições, programação, check-in por QR Code, expositores e certificados em uma só plataforma, com a marca do seu evento. Uma solução BK Serviços & Sistemas. Em breve.">
   <meta name="theme-color" content="#f57c00">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,7 +13,7 @@
   <!-- Prévia do link (WhatsApp e redes sociais) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BK Eventos">
-  <meta property="og:title" content="BK Eventos — gestão de feiras e eventos">
+  <meta property="og:title" content="BK Eventos — gestão inteligente de feiras e eventos">
   <meta property="og:description" content="Inscrições, programação, check-in por QR Code, expositores e certificados, com a marca do seu evento. Em breve.">
   <meta property="og:url" content="https://bkservicoss.github.io/bkeventos/">
   <meta property="og:image" content="https://bkservicoss.github.io/bkeventos/assets/og-bk-eventos.png">
@@ -23,120 +24,430 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
   <style>
-    :root { --laranja: #f57c00; --laranja-claro: #ffa040; --verde: #16822f; --verde-claro: #2fae45; --texto: #1e293b; --suave: #5b6b5f; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Montserrat, system-ui, sans-serif; color: var(--texto); background: #f6f8f5; line-height: 1.6; }
-    a { color: inherit; }
-    .conteiner { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
-    /* Barra superior com o link da BK Serviços */
-    .barra { background: #0f3d1c; color: #fff; font-size: 13px; }
-    .barra .conteiner { display: flex; justify-content: space-between; align-items: center; height: 38px; gap: 12px; }
-    .barra a { text-decoration: none; font-weight: 600; opacity: .9; }
-    .barra a:hover { opacity: 1; text-decoration: underline; }
-
-    header { background: #fff; box-shadow: 0 1px 0 #e2e8f0; }
-    header .conteiner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-    header img { height: 64px; }
-    .selo { background: #fff3e6; color: var(--laranja); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px; }
-
-    .heroi { background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 55%, var(--verde) 100%); color: #fff; overflow: hidden; }
-    .heroi .conteiner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: 72px 20px; }
-    .heroi h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.12; font-weight: 900; }
-    .heroi h1 span { color: var(--laranja-claro); }
-    .heroi p { margin-top: 18px; font-size: 18px; opacity: .92; max-width: 560px; }
-    .etiqueta { display: inline-block; background: rgba(255,255,255,.16); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; margin-bottom: 18px; }
-    .botoes { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .botao { display: inline-block; text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 14px; transition: transform .15s, filter .15s; }
-    .botao:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .botao.laranja { background: var(--laranja); color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
-    .botao.claro { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.45); }
-    .heroi .icone { width: min(340px, 80%); justify-self: center; filter: drop-shadow(0 24px 40px rgba(0,0,0,.3)); animation: flutuar 5s ease-in-out infinite; }
-    @keyframes flutuar { 50% { transform: translateY(-12px); } }
-
-    section.recursos { padding: 70px 0; }
-    h2 { font-size: 28px; font-weight: 800; }
-    .sub { color: var(--suave); margin-top: 6px; }
-    .grade { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .cartao { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05); border: 1px solid #e7ece6; }
-    .cartao .simbolo { width: 44px; height: 44px; border-radius: 12px; background: #fff3e6; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
-    .cartao h3 { font-size: 16px; font-weight: 700; }
-    .cartao p { font-size: 14px; color: var(--suave); margin-top: 4px; }
-
-    .chamada { background: #fff; border-top: 1px solid #e7ece6; padding: 60px 0; text-align: center; }
-    .chamada p { color: var(--suave); max-width: 620px; margin: 10px auto 0; }
-    .chamada .botao { margin-top: 26px; }
-
-    footer { background: #0f3d1c; color: rgba(255,255,255,.85); font-size: 14px; padding: 26px 0; text-align: center; }
-    footer a { color: #fff; font-weight: 700; text-decoration: none; }
-
-    @media (max-width: 800px) {
-      .heroi .conteiner { grid-template-columns: 1fr; padding: 48px 20px; text-align: center; }
-      .heroi p { margin-left: auto; margin-right: auto; }
-      .botoes { justify-content: center; }
-      .heroi .icone { width: 210px; order: -1; }
-      .barra .texto-barra { display: none; }
-      header img { height: 52px; }
+    :root {
+      --laranja: #f57c00; --laranja-claro: #ffa040; --laranja-fundo: #fff4e8;
+      --verde: #16822f; --verde-escuro: #0f3d1c; --verde-claro: #2fae45; --verde-fundo: #ecf7ee;
+      --texto: #18231b; --suave: #5b6b5f; --borda: #e6ece6; --fundo: #f7f9f6;
+      --raio: 20px;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Montserrat, system-ui, sans-serif; color: var(--texto); background: #fff; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .conteiner { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    .secao { padding: 96px 0; }
+    .titulo { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; font-weight: 800; letter-spacing: -.5px; }
+    .titulo em { font-style: normal; color: var(--laranja); }
+    .centro { text-align: center; }
+    .apoio { color: var(--suave); font-size: 17px; margin-top: 14px; max-width: 680px; }
+    .centro .apoio { margin-left: auto; margin-right: auto; }
+    .botao { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; padding: 15px 28px; border-radius: 999px; transition: transform .15s, box-shadow .15s, background .15s; cursor: pointer; border: 0; font-family: inherit; font-size: 15px; }
+    .botao:hover { transform: translateY(-2px); }
+    .botao.principal { background: var(--laranja); color: #fff; box-shadow: 0 10px 24px rgba(245,124,0,.32); }
+    .botao.principal:hover { box-shadow: 0 14px 30px rgba(245,124,0,.4); }
+    .botao.contorno { border: 2px solid var(--verde); color: var(--verde); padding: 13px 24px; }
+    .botao.contorno:hover { background: var(--verde-fundo); }
+    .botao.pequeno { padding: 10px 20px; font-size: 14px; }
+
+    /* Barra superior: link padrão para a BK Serviços */
+    .barra-bk { background: var(--verde-escuro); color: #fff; font-size: 13px; }
+    .barra-bk .conteiner { display: flex; justify-content: space-between; align-items: center; height: 36px; }
+    .barra-bk a { font-weight: 600; opacity: .9; }
+    .barra-bk a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Cabeçalho e menu */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borda); }
+    header .conteiner { display: flex; align-items: center; height: 78px; gap: 28px; }
+    .logo img { height: 58px; }
+    nav.menu { display: flex; gap: 6px; flex: 1; }
+    nav.menu > a, .suspenso > button { font-family: inherit; font-size: 15px; font-weight: 600; color: var(--texto); background: none; border: 0; padding: 10px 14px; border-radius: 10px; cursor: pointer; text-align: left; }
+    nav.menu > a:hover, .suspenso > button:hover { background: var(--fundo); }
+    .suspenso { position: relative; }
+    .suspenso > button::after { content: "▾"; margin-left: 6px; font-size: 12px; }
+    .painel-suspenso { position: absolute; top: calc(100% + 8px); left: -20px; width: 640px; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: 0 24px 60px rgba(15,61,28,.14); padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: .18s; }
+    .suspenso:hover .painel-suspenso, .suspenso:focus-within .painel-suspenso { opacity: 1; visibility: visible; transform: none; }
+    .produto { display: flex; gap: 12px; padding: 12px; border-radius: 14px; }
+    .produto:hover { background: var(--fundo); }
+    .produto .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; background: var(--laranja-fundo); }
+    .produto b { display: block; font-size: 14px; }
+    .produto span span { font-size: 12.5px; color: var(--suave); line-height: 1.4; }
+    .acoes-topo { display: flex; align-items: center; gap: 10px; }
+    .acoes-topo .entrar { font-weight: 600; font-size: 15px; padding: 10px 14px; color: var(--suave); }
+    .abrir-menu { display: none; margin-left: auto; background: none; border: 0; font-size: 28px; cursor: pointer; color: var(--texto); }
+
+    /* Hero */
+    .heroi { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 80% -10%, var(--laranja-fundo), transparent 60%), radial-gradient(900px 500px at -10% 30%, var(--verde-fundo), transparent 60%); padding: 70px 0 90px; }
+    .heroi .conteiner { text-align: center; }
+    .selo { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borda); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.04); }
+    .heroi h1 { margin: 22px auto 0; max-width: 880px; font-size: clamp(34px, 5.4vw, 64px); line-height: 1.07; font-weight: 900; letter-spacing: -1.5px; }
+    .heroi h1 em { font-style: normal; background: linear-gradient(90deg, var(--laranja), var(--laranja-claro)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .heroi .apoio { font-size: 19px; margin: 20px auto 0; }
+    .heroi .botoes { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .vitrine { position: relative; margin: 64px auto 0; max-width: 1000px; }
+    .navegador { background: #fff; border-radius: 18px; border: 1px solid var(--borda); box-shadow: 0 40px 90px rgba(15,61,28,.18); overflow: hidden; }
+    .navegador .topo { height: 34px; background: #f1f4f0; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+    .navegador .topo i { width: 11px; height: 11px; border-radius: 50%; background: #d9dfd8; }
+    .navegador .topo span { margin-left: 14px; font-size: 12px; color: var(--suave); background: #fff; padding: 3px 14px; border-radius: 8px; }
+    .celular { position: absolute; right: -30px; bottom: -50px; width: 210px; border-radius: 34px; background: #111; padding: 9px; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+    .celular img { border-radius: 26px; }
+    .flutuante { position: absolute; left: -36px; top: 38%; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 20px 50px rgba(15,61,28,.18); display: flex; gap: 12px; align-items: center; text-align: left; animation: flutuar 5s ease-in-out infinite; }
+    .flutuante .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--verde-fundo); display: grid; place-items: center; font-size: 22px; }
+    .flutuante b { display: block; font-size: 14px; } .flutuante span span { font-size: 12px; color: var(--suave); }
+    @keyframes flutuar { 50% { transform: translateY(-10px); } }
+
+    /* Grade de recursos */
+    .recursos { background: var(--fundo); }
+    .grade-recursos { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .recurso { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 26px; transition: transform .2s, box-shadow .2s; }
+    .recurso:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15,61,28,.1); }
+    .recurso .ic { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; margin-bottom: 16px; background: var(--laranja-fundo); }
+    .recurso:nth-child(even) .ic { background: var(--verde-fundo); }
+    .recurso h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+    .recurso p { font-size: 14px; color: var(--suave); margin-top: 8px; }
+    .dica-arraste { display: none; color: var(--suave); font-size: 13px; margin-top: 14px; }
+
+    /* Ecossistema */
+    .ecossistema .conteiner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+    .lista-check { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+    .lista-check li { display: flex; gap: 12px; align-items: flex-start; }
+    .lista-check li::before { content: "✓"; flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--verde); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; margin-top: 1px; }
+    .ecossistema .botao { margin-top: 30px; }
+    .orbita { position: relative; aspect-ratio: 1; max-width: 500px; margin: 0 auto; width: 100%; }
+    .orbita::before, .orbita::after { content: ""; position: absolute; border-radius: 50%; border: 2px dashed #d5e2d6; }
+    .orbita::before { inset: 6%; } .orbita::after { inset: 24%; border-color: #f6d6b3; }
+    .orbita .nucleo { position: absolute; inset: 36%; border-radius: 30%; background: #fff; box-shadow: 0 20px 50px rgba(15,61,28,.18); display: grid; place-items: center; z-index: 2; }
+    .orbita .nucleo img { width: 80%; }
+    .orbita .modulo { position: absolute; transform: translate(-50%, -50%); background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 26px rgba(15,61,28,.1); white-space: nowrap; display: flex; gap: 8px; align-items: center; z-index: 3; }
+
+    /* Chamada geral */
+    .faixa { background: linear-gradient(120deg, var(--verde) 0%, var(--verde-claro) 100%); color: #fff; padding: 70px 0; text-align: center; }
+    .faixa .titulo em { color: #ffd2a3; }
+
+    /* Segmentos */
+    .grade-segmentos { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .segmento { border-radius: var(--raio); padding: 24px 22px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--borda); background: #fff; transition: .2s; }
+    .segmento:hover { border-color: var(--laranja); transform: translateY(-3px); }
+    .segmento .emoji { font-size: 32px; }
+    .segmento b { font-size: 16px; line-height: 1.3; }
+    .segmento span { font-size: 13px; color: var(--suave); }
+
+    /* Para cada pessoa do evento */
+    .perfis { background: var(--fundo); }
+    .grade-perfis { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .perfil { background: #fff; border-radius: var(--raio); border: 1px solid var(--borda); overflow: hidden; }
+    .perfil .imagem { background: linear-gradient(160deg, var(--verde-fundo), var(--laranja-fundo)); height: 260px; display: flex; justify-content: center; align-items: flex-start; padding-top: 28px; overflow: hidden; }
+    .perfil .imagem img { width: 62%; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px rgba(15,61,28,.15); }
+    .perfil .texto { padding: 24px; }
+    .perfil h3 { font-size: 19px; font-weight: 800; }
+    .perfil p { font-size: 14.5px; color: var(--suave); margin-top: 6px; }
+
+    /* Implantação com a equipe BK */
+    .implantacao .conteiner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+    .imagem-painel { border-radius: var(--raio); overflow: hidden; border: 1px solid var(--borda); box-shadow: 0 30px 70px rgba(15,61,28,.15); }
+    .passos { margin-top: 26px; display: grid; gap: 16px; }
+    .passo { display: flex; gap: 16px; }
+    .passo .num { width: 38px; height: 38px; border-radius: 12px; background: var(--laranja); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .passo b { display: block; } .passo span { font-size: 14px; color: var(--suave); }
+
+    /* Planos */
+    .planos { background: var(--fundo); }
+    .grade-planos { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .plano { background: #fff; border-radius: 24px; border: 1px solid var(--borda); padding: 32px; display: flex; flex-direction: column; }
+    .plano.destaque { border: 2px solid var(--laranja); box-shadow: 0 26px 60px rgba(245,124,0,.16); position: relative; }
+    .plano.destaque::before { content: "Mais indicado"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--laranja); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+    .plano h3 { font-size: 22px; font-weight: 800; }
+    .plano .para { font-size: 14px; color: var(--suave); margin-top: 4px; min-height: 44px; }
+    .plano .preco { margin: 22px 0; font-size: 15px; font-weight: 700; color: var(--verde); background: var(--verde-fundo); border-radius: 12px; padding: 12px 14px; text-align: center; }
+    .plano ul { list-style: none; display: grid; gap: 10px; font-size: 14.5px; flex: 1; align-content: start; }
+    .plano li::before { content: "✓"; color: var(--verde); font-weight: 800; margin-right: 8px; }
+    .plano .botao { margin-top: 26px; justify-content: center; }
+
+    /* Chamada final */
+    .final { padding: 90px 0; }
+    .caixa-final { background: radial-gradient(600px 300px at 90% 10%, rgba(255,160,64,.35), transparent 60%), var(--verde-escuro); color: #fff; border-radius: 32px; padding: 64px 40px; text-align: center; position: relative; overflow: hidden; }
+    .caixa-final .apoio { color: rgba(255,255,255,.82); margin-left: auto; margin-right: auto; }
+    .caixa-final .botao { margin-top: 30px; position: relative; z-index: 1; }
+    .caixa-final img { position: absolute; width: 180px; right: -30px; bottom: -40px; opacity: .25; transform: rotate(-14deg); }
+
+    /* Rodapé */
+    footer { background: var(--verde-escuro); color: rgba(255,255,255,.78); padding: 64px 0 28px; font-size: 14px; }
+    .colunas { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 36px; }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 14px; }
+    footer ul { list-style: none; display: grid; gap: 9px; }
+    footer a:hover { color: #fff; }
+    .marca-rodape { background: #fff; border-radius: 14px; padding: 8px 12px; display: inline-block; }
+    .marca-rodape img { height: 48px; }
+    .base { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+
+    /* Aparecer ao rolar */
+    .revelar { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+    .revelar.visivel { opacity: 1; transform: none; }
+
+    /* Celular e tablet */
+    @media (max-width: 980px) {
+      nav.menu, .acoes-topo { display: none; }
+      .abrir-menu { display: block; }
+      header.aberto .menu-movel { display: block; }
+      .grade-recursos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
+      .recurso { min-width: 260px; scroll-snap-align: start; }
+      .dica-arraste { display: block; }
+      .ecossistema .conteiner, .implantacao .conteiner { grid-template-columns: 1fr; gap: 40px; }
+      .grade-segmentos { grid-template-columns: repeat(2, 1fr); }
+      .grade-perfis, .grade-planos { grid-template-columns: 1fr; }
+      .colunas { grid-template-columns: 1fr 1fr; }
+      .celular { width: 120px; right: -6px; bottom: -34px; padding: 6px; border-radius: 22px; }
+      .celular img { border-radius: 17px; }
+      .flutuante { display: none; }
+      .secao { padding: 70px 0; }
+      .barra-bk .texto-barra { display: none; }
+      .logo img { height: 48px; }
+      .orbita .modulo { font-size: 11px; padding: 7px 10px; }
+    }
+    .menu-movel { display: none; position: absolute; top: 78px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--borda); box-shadow: 0 20px 40px rgba(0,0,0,.08); padding: 10px 22px 24px; }
+    .menu-movel a { display: block; padding: 12px 4px; font-weight: 600; border-bottom: 1px solid var(--borda); }
+    .menu-movel .botao { margin-top: 16px; border: 0; justify-content: center; width: 100%; }
+    @media (prefers-reduced-motion: reduce) { .revelar { opacity: 1; transform: none; } .flutuante { animation: none; } }
   </style>
 </head>
 <body>
-  <div class="barra">
+  <!-- Barra superior padrão dos sites da BK -->
+  <div class="barra-bk">
     <div class="conteiner">
-      <span class="texto-barra">Um produto da BK Serviços &amp; Sistemas</span>
+      <span class="texto-barra">Uma solução da BK Serviços &amp; Sistemas</span>
       <a href="https://bkservicoss.com.br">← Ir para a BK Serviços</a>
     </div>
   </div>
 
-  <header>
+  <header id="topo">
     <div class="conteiner">
-      <img src="assets/logo-bk-eventos.svg" alt="BK Eventos">
-      <span class="selo">Em breve</span>
+      <a href="#" class="logo"><img src="assets/logo-bk-eventos.svg" alt="BK Eventos"></a>
+      <nav class="menu">
+        <div class="suspenso">
+          <button type="button">Soluções</button>
+          <div class="painel-suspenso">
+            <a class="produto" href="#recursos"><span class="ic">🎟️</span><span><b>Inscrições e Ingressos</b><span>Lotes, cupons e pagamento por Pix, cartão ou boleto.</span></span></a>
+            <a class="produto" href="#recursos"><span class="ic">📱</span><span><b>App do Participante</b><span>Programação, agenda, ingresso e certificado no celular.</span></span></a>
+            <a class="produto" href="#recursos"><span class="ic">📷</span><span><b>Check-in e Crachás</b><span>QR Code pela câmera, até sem internet.</span></span></a>
+            <a class="produto" href="#recursos"><span class="ic">🤝</span><span><b>Expositores e Leads</b><span>Vitrine de parceiros e captura de contatos.</span></span></a>
+            <a class="produto" href="#recursos"><span class="ic">🏅</span><span><b>Certificados</b><span>Emissão automática com validação por código.</span></span></a>
+            <a class="produto" href="#recursos"><span class="ic">📊</span><span><b>Painel do Organizador</b><span>Inscrições, presença e receitas em tempo real.</span></span></a>
+          </div>
+        </div>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#planos">Planos</a>
+        <a href="https://bkservicoss.com.br">Sobre a BK</a>
+      </nav>
+      <div class="acoes-topo">
+        <span class="entrar" title="Disponível no lançamento">Entrar</span>
+        <a class="botao principal pequeno" href="#contato">Quero ser avisado</a>
+      </div>
+      <button class="abrir-menu" type="button" aria-label="Abrir menu" onclick="document.getElementById('topo').classList.toggle('aberto')">☰</button>
+    </div>
+    <div class="menu-movel">
+      <a href="#recursos">Soluções</a>
+      <a href="#segmentos">Segmentos</a>
+      <a href="#planos">Planos</a>
+      <a href="https://bkservicoss.com.br">Sobre a BK</a>
+      <a class="botao principal" href="#contato">Quero ser avisado</a>
     </div>
   </header>
 
+  <!-- Hero -->
   <section class="heroi">
     <div class="conteiner">
-      <div>
-        <span class="etiqueta">Feiras · Congressos · Eventos corporativos</span>
-        <h1>Seu evento com <span>a sua marca</span>, do ingresso ao certificado.</h1>
-        <p>Nossa equipe está preparando o BK Eventos: uma plataforma completa para organizar feiras e eventos, com página e app próprios para cada evento, direto no navegador do participante.</p>
-        <div class="botoes">
-          <a class="botao laranja" href="https://bkservicoss.com.br">Quero levar ao meu evento</a>
-          <a class="botao claro" href="#recursos">Conhecer os recursos</a>
+      <span class="selo">✨ Em breve: a nova plataforma de eventos da BK</span>
+      <h1>Gestão inteligente para <em>feiras e eventos</em></h1>
+      <p class="apoio">Do ingresso ao certificado, em um só lugar: inscrições, programação, check-in por QR Code, expositores e relatórios — com a marca do seu evento, direto no navegador do participante.</p>
+      <div class="botoes">
+        <a class="botao principal" href="#contato">Quero conhecer primeiro →</a>
+        <a class="botao contorno" href="#recursos">Ver recursos</a>
+      </div>
+
+      <div class="vitrine revelar">
+        <div class="navegador">
+          <div class="topo"><i></i><i></i><i></i><span>bkeventos.com.br/painel</span></div>
+          <img src="assets/telas/painel.webp" alt="Painel do organizador do BK Eventos" width="1100" height="773">
+        </div>
+        <div class="celular"><img src="assets/telas/app-programacao.webp" alt="Programação no app do participante" width="380" height="814"></div>
+        <div class="flutuante"><span class="ic">✅</span><span><b>Entrada liberada</b><span>Check-in em segundos</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade de recursos -->
+  <section class="secao recursos" id="recursos">
+    <div class="conteiner">
+      <div class="centro">
+        <h2 class="titulo">Tudo o que o seu evento precisa, <em>sem planilhas</em></h2>
+        <p class="apoio">Ferramentas pensadas para a organização, para quem participa e para quem expõe.</p>
+      </div>
+      <div class="grade-recursos">
+        <div class="recurso revelar"><div class="ic">🎟️</div><h3>Inscrições e Lotes</h3><p>Tipos de ingresso, lotes com virada automática, cupons e formulário próprio.</p></div>
+        <div class="recurso revelar"><div class="ic">💳</div><h3>Pagamentos</h3><p>Pix, cartão e boleto com confirmação automática da inscrição.</p></div>
+        <div class="recurso revelar"><div class="ic">📅</div><h3>Programação e Agenda</h3><p>Grade por dia e trilha; o participante monta a própria agenda.</p></div>
+        <div class="recurso revelar"><div class="ic">📷</div><h3>Check-in por QR Code</h3><p>Credenciamento pela câmera do celular, mesmo se a internet cair.</p></div>
+        <div class="recurso revelar"><div class="ic">🪪</div><h3>Crachás na Hora</h3><p>Etiquetas com nome e QR Code impressas no credenciamento.</p></div>
+        <div class="recurso revelar"><div class="ic">🤝</div><h3>Expositores e Leads</h3><p>Vitrine por categoria e captura de contatos pelo crachá do visitante.</p></div>
+        <div class="recurso revelar"><div class="ic">🏅</div><h3>Certificados</h3><p>Liberação ao fim do evento, carga horária e validação por código.</p></div>
+        <div class="recurso revelar"><div class="ic">📣</div><h3>Avisos e E-mails</h3><p>Confirmação, lembrete na véspera e avisos no app e por e-mail.</p></div>
+      </div>
+      <p class="dica-arraste">Arraste para ver todos os recursos →</p>
+    </div>
+  </section>
+
+  <!-- Ecossistema -->
+  <section class="secao ecossistema">
+    <div class="conteiner">
+      <div class="revelar">
+        <h2 class="titulo">Um ecossistema completo, <em>com a cara do seu evento</em></h2>
+        <p class="apoio">Cada evento ganha página, app e painel próprios, com logo e cores do organizador. Tudo conversa entre si: quem se inscreve já recebe o QR Code, entra na lista de check-in e no certificado.</p>
+        <ul class="lista-check">
+          <li>Sem loja de aplicativos: o participante instala direto pelo navegador</li>
+          <li>Dados de cada evento separados e protegidos (LGPD)</li>
+          <li>Funciona no celular, no tablet e no computador</li>
+        </ul>
+        <a class="botao contorno" href="#contato">Entenda como funciona</a>
+      </div>
+      <div class="orbita revelar">
+        <div class="nucleo"><img src="assets/icone.svg" alt=""></div>
+        <span class="modulo" style="left:50%;top:6%">🎟️ Inscrições</span>
+        <span class="modulo" style="left:88%;top:30%">📱 App</span>
+        <span class="modulo" style="left:86%;top:72%">📷 Check-in</span>
+        <span class="modulo" style="left:50%;top:94%">🏅 Certificados</span>
+        <span class="modulo" style="left:14%;top:72%">🤝 Expositores</span>
+        <span class="modulo" style="left:14%;top:30%">📊 Painel</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada geral -->
+  <section class="faixa">
+    <div class="conteiner">
+      <h2 class="titulo">Tudo que você precisa para <em>gerir seu evento</em>.</h2>
+    </div>
+  </section>
+
+  <!-- Segmentos -->
+  <section class="secao" id="segmentos">
+    <div class="conteiner">
+      <div class="centro">
+        <h2 class="titulo">Feito para <em>o seu tipo de evento</em></h2>
+        <p class="apoio">Da feira de bairro ao congresso nacional, a plataforma se adapta ao formato e ao público.</p>
+      </div>
+      <div class="grade-segmentos">
+        <div class="segmento revelar"><span class="emoji">🏪</span><div><b>Feiras de negócios</b><br><span>Expositores, rodadas e leads</span></div></div>
+        <div class="segmento revelar"><span class="emoji">🎓</span><div><b>Congressos e seminários</b><br><span>Trilhas, palestras e certificados</span></div></div>
+        <div class="segmento revelar"><span class="emoji">🏢</span><div><b>Eventos corporativos</b><br><span>Convenções e encontros de equipe</span></div></div>
+        <div class="segmento revelar"><span class="emoji">🌾</span><div><b>Feiras agro</b><br><span>Exposições e dias de campo</span></div></div>
+        <div class="segmento revelar"><span class="emoji">🤝</span><div><b>Sindicatos e associações</b><br><span>Assembleias e encontros de categoria</span></div></div>
+        <div class="segmento revelar"><span class="emoji">🏛️</span><div><b>Eventos públicos</b><br><span>Prefeituras, conselhos e órgãos</span></div></div>
+        <div class="segmento revelar"><span class="emoji">📚</span><div><b>Cursos e workshops</b><br><span>Turmas, presença e certificado</span></div></div>
+        <div class="segmento revelar"><span class="emoji">🎪</span><div><b>Festivais e exposições</b><br><span>Grande público e credenciamento rápido</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para cada pessoa do evento -->
+  <section class="secao perfis">
+    <div class="conteiner">
+      <div class="centro">
+        <h2 class="titulo">Quem faz o evento, <em>faz junto</em></h2>
+        <p class="apoio">Uma experiência pensada para cada pessoa envolvida.</p>
+      </div>
+      <div class="grade-perfis">
+        <div class="perfil revelar"><div class="imagem"><img src="assets/telas/app-menu.webp" alt="Menu do evento no app" loading="lazy"></div><div class="texto"><h3>Organização</h3><p>Controle de inscrições, receitas, presença e sorteios em tempo real, de qualquer lugar.</p></div></div>
+        <div class="perfil revelar"><div class="imagem"><img src="assets/telas/app-ingresso.webp" alt="Ingresso com QR Code" loading="lazy"></div><div class="texto"><h3>Participante</h3><p>Ingresso no celular, agenda personalizada, avisos e certificado sem complicação.</p></div></div>
+        <div class="perfil revelar"><div class="imagem"><img src="assets/telas/app-programacao.webp" alt="Programação do evento" loading="lazy"></div><div class="texto"><h3>Expositores e patrocinadores</h3><p>Espaço próprio no app e captura de contatos interessados direto no estande.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Implantação com a equipe BK -->
+  <section class="secao implantacao">
+    <div class="conteiner">
+      <div class="imagem-painel revelar"><img src="assets/telas/programacao.webp" alt="Cadastro da programação no painel" loading="lazy"></div>
+      <div class="revelar">
+        <h2 class="titulo">Implantação com <em>a equipe BK</em></h2>
+        <p class="apoio">Nossa equipe acompanha cada etapa, da configuração ao dia do evento.</p>
+        <div class="passos">
+          <div class="passo"><span class="num">1</span><div><b>Configuração</b><span>Montamos a página, a marca, os ingressos e a programação com você.</span></div></div>
+          <div class="passo"><span class="num">2</span><div><b>Treinamento</b><span>Capacitamos a secretaria e a equipe de credenciamento.</span></div></div>
+          <div class="passo"><span class="num">3</span><div><b>Suporte no evento</b><span>Acompanhamento durante a operação e relatórios no final.</span></div></div>
         </div>
       </div>
-      <img class="icone" src="assets/icone.svg" alt="">
     </div>
   </section>
 
-  <section class="recursos" id="recursos">
+  <!-- Planos -->
+  <section class="secao planos" id="planos">
     <div class="conteiner">
-      <h2>O que vem por aí</h2>
-      <p class="sub">Tudo o que a organização, os participantes e os expositores precisam, em um só lugar.</p>
-      <div class="grade">
-        <div class="cartao"><div class="simbolo">🎟️</div><h3>Inscrições e ingressos</h3><p>Lotes com virada automática, cupons e pagamento por Pix, cartão ou boleto.</p></div>
-        <div class="cartao"><div class="simbolo">📅</div><h3>Programação e Minha agenda</h3><p>O participante vê as palestras por dia e trilha e monta a própria agenda.</p></div>
-        <div class="cartao"><div class="simbolo">📷</div><h3>Check-in por QR Code</h3><p>Credenciamento pela câmera do celular, mesmo se a internet cair, com crachá impresso na hora.</p></div>
-        <div class="cartao"><div class="simbolo">🤝</div><h3>Expositores e patrocinadores</h3><p>Espaço por categoria e captura de contatos pelo crachá do visitante.</p></div>
-        <div class="cartao"><div class="simbolo">🏅</div><h3>Certificados</h3><p>Liberados ao fim do evento, com validação por código.</p></div>
-        <div class="cartao"><div class="simbolo">🎨</div><h3>Com a marca do evento</h3><p>Logo e cores de cada organizador em todas as telas, sem precisar de loja de aplicativos.</p></div>
+      <div class="centro">
+        <h2 class="titulo">Planos para <em>cada tamanho de evento</em></h2>
+        <p class="apoio">Os valores serão divulgados no lançamento. Deixe seu contato para receber as condições de pré-lançamento.</p>
+      </div>
+      <div class="grade-planos">
+        <div class="plano revelar">
+          <h3>Essencial</h3><p class="para">Para eventos menores e gratuitos.</p>
+          <p class="preco">Valores no lançamento</p>
+          <ul><li>Página do evento com sua marca</li><li>Inscrições e ingresso com QR Code</li><li>Check-in pela câmera</li><li>Certificados</li></ul>
+          <a class="botao contorno" href="#contato">Quero ser avisado</a>
+        </div>
+        <div class="plano destaque revelar">
+          <h3>Profissional</h3><p class="para">Para feiras e congressos com ingressos pagos.</p>
+          <p class="preco">Valores no lançamento</p>
+          <ul><li>Tudo do Essencial</li><li>Lotes, cupons e pagamentos</li><li>App do participante e agenda</li><li>Crachás e check-in offline</li><li>E-mails automáticos</li></ul>
+          <a class="botao principal" href="#contato">Quero ser avisado</a>
+        </div>
+        <div class="plano revelar">
+          <h3>Completo</h3><p class="para">Para grandes eventos com expositores.</p>
+          <p class="preco">Valores no lançamento</p>
+          <ul><li>Tudo do Profissional</li><li>Expositores e captura de leads</li><li>Sorteios ao vivo</li><li>Implantação e suporte no evento</li></ul>
+          <a class="botao contorno" href="#contato">Quero ser avisado</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="chamada">
+  <!-- Chamada final -->
+  <section class="final" id="contato">
     <div class="conteiner">
-      <h2>Vai organizar uma feira ou evento?</h2>
-      <p>Fale com a equipe da BK Serviços &amp; Sistemas e seja um dos primeiros a usar o BK Eventos.</p>
-      <a class="botao laranja" href="https://bkservicoss.com.br">Falar com a BK</a>
+      <div class="caixa-final revelar">
+        <h2 class="titulo">Seja um dos primeiros a usar o BK Eventos</h2>
+        <p class="apoio centro">Vai organizar uma feira, congresso ou evento? Fale com a equipe da BK Serviços &amp; Sistemas e garanta as condições de pré-lançamento.</p>
+        <a class="botao principal" href="https://bkservicoss.com.br">Falar com a equipe BK →</a>
+        <img src="assets/icone.svg" alt="">
+      </div>
     </div>
   </section>
 
   <footer>
-    BK Eventos · um produto <a href="https://bkservicoss.com.br">BK Serviços &amp; Sistemas</a> — Serviços, Sistemas e Soluções Tecnológicas
+    <div class="conteiner">
+      <div class="colunas">
+        <div>
+          <span class="marca-rodape"><img src="assets/logo-bk-eventos.svg" alt="BK Eventos"></span>
+          <p style="margin-top:16px;max-width:300px">Gestão inteligente para feiras e eventos. Uma solução da BK Serviços &amp; Sistemas.</p>
+        </div>
+        <div><h4>Soluções</h4><ul><li><a href="#recursos">Inscrições e ingressos</a></li><li><a href="#recursos">App do participante</a></li><li><a href="#recursos">Check-in e crachás</a></li><li><a href="#recursos">Expositores e leads</a></li></ul></div>
+        <div><h4>Segmentos</h4><ul><li><a href="#segmentos">Feiras de negócios</a></li><li><a href="#segmentos">Congressos</a></li><li><a href="#segmentos">Eventos corporativos</a></li><li><a href="#segmentos">Sindicatos e associações</a></li></ul></div>
+        <div><h4>BK Serviços</h4><ul><li><a href="https://bkservicoss.com.br">Site da BK</a></li><li><a href="#planos">Planos</a></li><li><a href="#contato">Fale com a equipe</a></li></ul></div>
+      </div>
+      <div class="base">
+        <span>© <span id="ano">2026</span> BK Eventos · BK Serviços &amp; Sistemas — Serviços, Sistemas e Soluções Tecnológicas</span>
+        <a href="https://bkservicoss.com.br">bkservicoss.com.br</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    // Aparecer ao rolar
+    const io = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('visivel'); io.unobserve(i.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
+    // Fecha o menu do celular ao tocar num link
+    document.querySelectorAll('.menu-movel a').forEach((a) => a.addEventListener('click', () => document.getElementById('topo').classList.remove('aberto')));
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

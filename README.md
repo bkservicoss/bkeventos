@@ -69,6 +69,7 @@ Quando a plataforma completa (`bkeventos-app`) for ao ar, o domínio passa a apo
 
 ```
 bkeventos/
+├── CLAUDE.md                       instruções do projeto para o Claude
 ├── README.md
 ├── index.html                      página "Em breve"
 ├── .nojekyll                       publica os arquivos como estão
